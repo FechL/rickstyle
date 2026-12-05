@@ -1,0 +1,29 @@
+.env
+.env.*
+!.env.example
+node_modules/
+frames/
+stills/
+out/
+*.wav
+*.mp3
+*.mp4
+__pycache__/
+.venv/
+
+# Per-video working files stay local; commit selected source files explicitly if needed.
+/projects/
+
+# Generated Blender previews, caches, project files, and backups.
+/blender/frames_preview*/
+/blender/cache/
+*.blend
+*.blend1
+*.blend2
+
+# Local logs, temporary files, and OS metadata.
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
