@@ -7,7 +7,7 @@ Read RULEBOOK.md, then docs/01, docs/05 and docs/07 (the measured 19-video Ricks
 
 1. **Style is locked.** Every character uses characters/rick.js in the approved Ricks-style look. Compare against
    reference/ricks-study/ before showing anything. Never fall back to the kit's default characters.
-2. **New cast for every video.** Never reuse old characters. Show a design sheet before building the video.
+2. **New cast for every video** (Series Mode exception: inside a series the cast and sets are recurring and must stay the same; see RULEBOOK section S and docs/14). Never reuse old characters outside their series. Show a design sheet before building the video.
 3. **Something moves every frame.** Plan a word-by-word action timeline: every clause gets a story action and a camera move. Stack ≥ 4 of the
    7 motion layers per shot (docs/07 §3). Transitions are camera moves, and the composition changes every ≤ 2.2 s.
    No empty shots, no parked or slow straight-line camera, no hat-only or cropped-face frames, no over-zoom, no camera through walls.

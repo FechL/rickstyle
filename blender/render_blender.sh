@@ -11,7 +11,7 @@ die() { echo "ERROR: $*" >&2; exit 1; }
 
 NAME="${1:-my_short}"
 SAMPLES="${SAMPLES:-16}"
-ENGINE="${ENGINE:-EEVEE}"
+ENGINE="${ENGINE:-EEVEE}"   # EEVEE (GPU, fast) or CYCLES (auto OptiX/CUDA/HIP/Metal, CPU fallback)
 BLENDER="${BLENDER:-blender}"
 
 for cmd in ffmpeg python3 "$BLENDER"; do command -v "$cmd" >/dev/null || die "$cmd is missing."; done

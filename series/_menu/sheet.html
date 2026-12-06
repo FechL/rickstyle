@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#f3e9d2}</style></head><body><canvas id="c" width="1800" height="1000"></canvas>
+<script type="module">
+// Generic cast design sheet: draws every character in the series cast (web/cast_data.js) with the locked rick.js style.
+import { rick } from './toon.js';
+import { CAST } from './cast_data.js';
+const list = Object.entries(CAST), c = document.getElementById('c'), g = c.getContext('2d');
+const per = Math.max(list.length, 1), step = Math.min(300, 1700 / per);
+g.fillStyle = '#f3e9d2'; g.fillRect(0, 0, 1800, 1000);
+g.font = 'bold 34px sans-serif'; g.fillStyle = '#2e211d'; g.fillText('TOKOH TETAP SERI', 30, 50);
+list.forEach(([key, a], i) => {
+  const x = 50 + step / 2 + i * step, y = 800;
+  g.save(); g.translate(x, y); g.scale(0.62, 0.62);
+  try { rick(g, a.o, { pose: 'stand', ...(a.p || {}) }); } catch (e) { console.log('ERR ' + key + ' ' + e.message); }
+  g.restore();
+  g.fillStyle = '#2e211d'; g.textAlign = 'center'; g.font = 'bold 26px sans-serif'; g.fillText(a.name || key, x, 860);
+  g.font = '20px sans-serif'; g.fillText(a.role || '', x, 890); g.fillText(key, x, 918);
+});
+window.ready = true;
+</script></body></html>

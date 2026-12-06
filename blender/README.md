@@ -27,3 +27,9 @@ Renders 6 stills of the example sets into `demo/`.
 3. Build your sets in `parts/d_sets_example.py` with the same `set` names and X offsets as your story.
 4. `python build.py`, then run `RENDER_BLENDER.bat` (Linux: `./render_blender.sh <name>`, with `mix.wav` and `captions.ass` in this folder; or `blender -b -P scene.py -- --data data --out frames --frames 0-N --resume`).
 5. Both scripts finish with ffmpeg: soft face glow (screen blend 0.4), captions, sound mix.
+
+## GPU (laptop)
+- EEVEE (default) always renders on the graphics card. Cycles (`ENGINE=CYCLES` in the .bat, or `--engine CYCLES`) auto-picks OptiX/CUDA (NVIDIA), HIP (AMD), oneAPI (Intel) or Metal (Mac) and falls back to CPU. Force one with env `RICKS_GPU_BACKEND=CUDA`.
+- Check what Blender sees: `blender -b -P check_gpu.py`. The render log prints a `[GPU]` line.
+- Written for Blender 5.x (target: 5.3 + RTX 4050, OptiX first; not yet run on that machine); also tries the 4.2-4.5 engine name. On a hybrid laptop, set Blender to "High performance" in Windows Settings > System > Display > Graphics.
+- The .bat finds Blender in Program Files, Steam or PATH; otherwise set `BLENDER_EXE` at the top.

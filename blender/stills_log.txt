@@ -1,0 +1,48 @@
+C:\Users\alvin\Documents\Coolyeah\Belajar\ricksclips-style\blender\scene.py:71: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  W = bpy.data.worlds.new('W'); S.world = W; W.use_nodes = True
+C:\Users\alvin\Documents\Coolyeah\Belajar\ricksclips-style\blender\scene.py:121: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  INK = bpy.data.materials.new('ink'); INK.use_nodes = True; nt = INK.node_tree; nt.nodes.clear()
+C:\Users\alvin\Documents\Coolyeah\Belajar\ricksclips-style\blender\scene.py:79: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new('m_' + col); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']
+C:\Users\alvin\Documents\Coolyeah\Belajar\ricksclips-style\blender\scene.py:98: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new('x_' + name); m.use_nodes = True; nt = m.node_tree
+C:\Users\alvin\Documents\Coolyeah\Belajar\ricksclips-style\blender\scene.py:113: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new('f_' + col); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']
+C:\Users\alvin\Documents\Coolyeah\Belajar\ricksclips-style\blender\scene.py:88: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new('e_' + col); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+C:\Users\alvin\Documents\Coolyeah\Belajar\ricksclips-style\blender\scene.py:515: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(f'card{i}'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+00:03.579  render           | Saved: 'C:\Users\alvin\Documents\Coolyeah\Belajar\ricksclips-style\blender\stills_eevee\f0042.jpg'
+00:04.110  render           | Saved: 'C:\Users\alvin\Documents\Coolyeah\Belajar\ricksclips-style\blender\stills_eevee\f0105.jpg'
+00:04.719  render           | Saved: 'C:\Users\alvin\Documents\Coolyeah\Belajar\ricksclips-style\blender\stills_eevee\f0148.jpg'
+00:05.282  render           | Saved: 'C:\Users\alvin\Documents\Coolyeah\Belajar\ricksclips-style\blender\stills_eevee\f0197.jpg'
+00:05.860  render           | Saved: 'C:\Users\alvin\Documents\Coolyeah\Belajar\ricksclips-style\blender\stills_eevee\f0266.jpg'
+00:06.454  render           | Saved: 'C:\Users\alvin\Documents\Coolyeah\Belajar\ricksclips-style\blender\stills_eevee\f0354.jpg'
+00:07.000  render           | Saved: 'C:\Users\alvin\Documents\Coolyeah\Belajar\ricksclips-style\blender\stills_eevee\f0446.jpg'
+00:07.532  render           | Saved: 'C:\Users\alvin\Documents\Coolyeah\Belajar\ricksclips-style\blender\stills_eevee\f0526.jpg'
+00:08.063  render           | Saved: 'C:\Users\alvin\Documents\Coolyeah\Belajar\ricksclips-style\blender\stills_eevee\f0593.jpg'
+00:08.641  render           | Saved: 'C:\Users\alvin\Documents\Coolyeah\Belajar\ricksclips-style\blender\stills_eevee\f0661.jpg'
+00:09.188  render           | Saved: 'C:\Users\alvin\Documents\Coolyeah\Belajar\ricksclips-style\blender\stills_eevee\f0728.jpg'
+00:09.719  render           | Saved: 'C:\Users\alvin\Documents\Coolyeah\Belajar\ricksclips-style\blender\stills_eevee\f0795.jpg'
+00:10.329  render           | Saved: 'C:\Users\alvin\Documents\Coolyeah\Belajar\ricksclips-style\blender\stills_eevee\f0864.jpg'
+00:11.094  render           | Saved: 'C:\Users\alvin\Documents\Coolyeah\Belajar\ricksclips-style\blender\stills_eevee\f0942.jpg'
+00:11.672  render           | Saved: 'C:\Users\alvin\Documents\Coolyeah\Belajar\ricksclips-style\blender\stills_eevee\f1035.jpg'
+00:12.250  render           | Saved: 'C:\Users\alvin\Documents\Coolyeah\Belajar\ricksclips-style\blender\stills_eevee\f1106.jpg'
+00:12.797  render           | Saved: 'C:\Users\alvin\Documents\Coolyeah\Belajar\ricksclips-style\blender\stills_eevee\f1157.jpg'
+00:13.344  render           | Saved: 'C:\Users\alvin\Documents\Coolyeah\Belajar\ricksclips-style\blender\stills_eevee\f1224.jpg'
+00:13.922  render           | Saved: 'C:\Users\alvin\Documents\Coolyeah\Belajar\ricksclips-style\blender\stills_eevee\f1296.jpg'
+00:14.579  render           | Saved: 'C:\Users\alvin\Documents\Coolyeah\Belajar\ricksclips-style\blender\stills_eevee\f1362.jpg'
+00:15.172  render           | Saved: 'C:\Users\alvin\Documents\Coolyeah\Belajar\ricksclips-style\blender\stills_eevee\f1427.jpg'
+00:15.829  render           | Saved: 'C:\Users\alvin\Documents\Coolyeah\Belajar\ricksclips-style\blender\stills_eevee\f1493.jpg'
+00:16.422  render           | Saved: 'C:\Users\alvin\Documents\Coolyeah\Belajar\ricksclips-style\blender\stills_eevee\f1558.jpg'
+00:17.032  render           | Saved: 'C:\Users\alvin\Documents\Coolyeah\Belajar\ricksclips-style\blender\stills_eevee\f1623.jpg'
+00:17.625  render           | Saved: 'C:\Users\alvin\Documents\Coolyeah\Belajar\ricksclips-style\blender\stills_eevee\f1690.jpg'
+[GPU] Blender 5.3.0 - engine BLENDER_EEVEE
+frame 1690  avg 0.62 s/frame
+00:18.282  render           | Saved: 'C:\Users\alvin\Documents\Coolyeah\Belajar\ricksclips-style\blender\stills_eevee\f1758.jpg'
+00:18.844  render           | Saved: 'C:\Users\alvin\Documents\Coolyeah\Belajar\ricksclips-style\blender\stills_eevee\f1835.jpg'
+00:19.469  render           | Saved: 'C:\Users\alvin\Documents\Coolyeah\Belajar\ricksclips-style\blender\stills_eevee\f1927.jpg'
+done 28 frames, 0.62 s/frame
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

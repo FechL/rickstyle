@@ -38,20 +38,54 @@ def speech_segments(path, db=-35, mind=0.12):
     # trim leading silence of first segment if file starts with silence
     return segs, D
 
-def whisper_words(path):
+# Language: default English (base.en). For Indonesian: --lang id  (uses the multilingual "small" model; or env WHISPER_MODEL=medium)
+LANG = sys.argv[sys.argv.index("--lang") + 1] if "--lang" in sys.argv else "en"
+MODEL = os.environ.get("WHISPER_MODEL") or ("base.en" if LANG == "en" else "small")
+
+def warn(msg):
+    bar = "!" * 72
+    print(f"\n{bar}\nWARNING: {msg}\n{bar}\n", file=sys.stderr, flush=True)
+
+def _add_cuda_dll_dirs():
+    # Windows: CUDA DLLs from `pip install nvidia-cublas-cu12 nvidia-cudnn-cu12` live in site-packages/nvidia/*/bin.
+    # Set CUDA_VISIBLE_DEVICES=-1 to force CPU.
+    if os.name != "nt": return
     try:
-        from faster_whisper import WhisperModel
-        m = WhisperModel("base.en", compute_type="int8")
-        segs, _ = m.transcribe(path, word_timestamps=True)
-        return [{"w": w.word.strip(), "s": round(w.start, 3), "e": round(w.end, 3)} for s in segs for w in s.words]
+        import nvidia
+        for root in nvidia.__path__:
+            for sub in os.listdir(root):
+                b = os.path.join(root, sub, "bin")
+                if os.path.isdir(b):
+                    os.add_dll_directory(b); os.environ["PATH"] = b + os.pathsep + os.environ.get("PATH", "")
     except Exception:
         pass
+
+def whisper_words(path):
+    _add_cuda_dll_dirs()
+    errs = []
+    try:
+        from faster_whisper import WhisperModel
+        devices = ["cpu"] if os.environ.get("CUDA_VISIBLE_DEVICES") == "-1" else ["cuda", "cpu"]
+        for dev in devices:
+            try:
+                m = WhisperModel(MODEL, device=dev, compute_type="float16" if dev == "cuda" else "int8")
+                segs, _ = m.transcribe(path, word_timestamps=True, language=LANG)
+                out = [{"w": w.word.strip(), "s": round(w.start, 3), "e": round(w.end, 3)} for s in segs for w in s.words]
+                print(f"whisper: faster-whisper {MODEL} on {dev}", file=sys.stderr)
+                return out
+            except Exception as e:
+                errs.append(f"faster-whisper/{dev}: {e!r}")
+                if dev == "cuda": warn(f"Whisper GPU failed ({e!r}); retrying on CPU.")
+    except Exception as e:
+        errs.append(f"faster-whisper import: {e!r}")
     try:
         import whisper
-        r = whisper.load_model("base.en").transcribe(path, word_timestamps=True)
+        r = whisper.load_model(MODEL).transcribe(path, word_timestamps=True, language=LANG)
         return [{"w": w["word"].strip(), "s": round(w["start"], 3), "e": round(w["end"], 3)} for s in r["segments"] for w in s["words"]]
-    except Exception:
-        return None
+    except Exception as e:
+        errs.append(f"openai-whisper: {e!r}")
+    warn("WHISPER FAILED -> falling back to ESTIMATED timing (silence-align). Word times will be approximate!\n  " + "\n  ".join(errs))
+    return None
 
 def align(script, segs):
     # phrases: split after , . ; : ! ? and closing quotes

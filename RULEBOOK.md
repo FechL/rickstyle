@@ -100,12 +100,23 @@ Every video must pass the **PRE-DELIVERY CHECKLIST** at the bottom before anythi
 
 ---
 
+## S. SERIES MODE (for episodes under `series/`; decided by the owner 2026-12-05)
+A series is one premise, one recurring cast, one set of places, many episodes (10+). Inside a series these rules replace or extend the ones above:
+S1. **Same cast, same places for the whole series.** D19 ("new cast every video") becomes: a NEW cast and NEW sets for every new SERIES, designed once, shown as a design sheet and approved. Every episode of that series reuses them unchanged (`series/S##_*/cast/cast.js`, `sets/sets.py`).
+S2. **Never redesign a recurring character or set mid-series.** If the story needs a variant (new outfit, damaged shop), add a new key next to the original and note it in CAST.md / SETS.md.
+S3. Guest characters for one episode go in the GUEST block of the series cast file. If a guest returns, promote them to MAIN. Extras/crowds (D21) may be new each episode.
+S4. **Read `SERI.md` and the previous episode's `EPISODE.md` before writing any script.** After an episode is approved, add its one-line summary to the SERI.md episode list and any continuity notes to its EPISODE.md.
+S5. The narrator voice stays the same across a series. Music is still NEW every episode (rule 50).
+S6. Episode files live in `series/S##_*/episodes/E##_<slug>/` (audio/, work/, stills/, out/). Every other rule (story, hook, motion, QA gate 48, sets quality 49) applies per episode unchanged.
+
+---
+
 ## PRE-DELIVERY CHECKLIST (all must be YES)
 - [ ] Story with a person, a trick and a twist, not an explainer; the title passes the title test (A1–A4)
 - [ ] The hook passes the triple hook and the visual hook rule (B5, H39)
 - [ ] Every clause has a story action + camera move on the timeline (E23)
 - [ ] Every shot has ≥ 4 motion layers incl. A/D + F + G (E24)
-- [ ] New cast approved; faces pure white; extras in ≥ 25% of frames (D19–D21)
+- [ ] New cast approved (Series Mode: recurring series cast used unchanged, S1–S3); faces pure white; extras in ≥ 25% of frames (D19–D21)
 - [ ] Only characters are 2D; every particle/prop/FX is real 3D (D22b); no feet/legs/body-only frames (F32)
 - [ ] ≥ 4 hue families, bright, 3–6 in-world signs (G34–G37)
 - [ ] Mid-shot stills of EVERY shot checked: no empty, cropped, hat-only or over-zoomed frames (I43)

@@ -1,7 +1,7 @@
 # Blender stage, part 1: render setup, toon materials, ink outlines, geometry helpers.
 # The 3D world is built from simple shapes in three.js Y-up coordinates (under ROOT) so the camera plan from the browser
 # drops straight in. Characters stay 2D cards; everything else is real 3D.
-# Run (after build.py):  blender -b -P scene.py -- --data data --out frames --frames 0-449 [--engine EEVEE|CYCLES|WORKBENCH] [--scale 1.0] [--samples 16] [--resume]
+# Run (after build.py):  blender -b -P scene.py -- --data data --out frames --frames 0-449 [--engine EEVEE|CYCLES|WORKBENCH]  (CYCLES auto-picks OptiX/CUDA/HIP/oneAPI/Metal, else CPU) [--scale 1.0] [--samples 16] [--resume]
 #              demo:     blender -b -P scene.py -- --demo --out demo        (no browser export needed: renders 3 stills of the example set)
 import bpy, bmesh, json, math, os, sys, random
 from mathutils import Vector, Quaternion, Matrix
@@ -33,13 +33,29 @@ if ENGINE == 'WORKBENCH':   # fast motion proxy for the QA gate only
     S.display.render_aa = 'OFF'
 elif ENGINE == 'CYCLES':
     S.render.engine = 'CYCLES'; S.cycles.samples = SAMPLES; S.cycles.use_denoising = True
+    S.cycles.device = 'CPU'
+    # GPU auto-detect: try the best backend for the card (NVIDIA OptiX/CUDA, AMD HIP, Intel oneAPI, Apple METAL), else CPU.
+    # Override with env RICKS_GPU_BACKEND=CUDA (or OPTIX/HIP/ONEAPI/METAL/NONE) if the auto choice is wrong.
     try:
-        pref = bpy.context.preferences.addons['cycles'].preferences; pref.compute_device_type = 'CUDA'; pref.get_devices()
-        for d in pref.devices: d.use = True
-        S.cycles.device = 'GPU' if any(d.type != 'CPU' for d in pref.devices) else 'CPU'
-    except Exception: S.cycles.device = 'CPU'
+        pref = bpy.context.preferences.addons['cycles'].preferences
+        order = [os.environ['RICKS_GPU_BACKEND'].upper()] if os.environ.get('RICKS_GPU_BACKEND') else ['OPTIX', 'CUDA', 'HIP', 'ONEAPI', 'METAL']
+        for be in order:
+            if be == 'NONE': break
+            try:
+                pref.compute_device_type = be; pref.refresh_devices() if hasattr(pref, 'refresh_devices') else pref.get_devices()
+            except Exception: continue
+            gpus = [d for d in pref.devices if d.type != 'CPU']
+            if gpus:
+                for d in pref.devices: d.use = (d.type != 'CPU')   # GPU only (CPU+GPU is usually slower on laptops)
+                S.cycles.device = 'GPU'; print('[GPU] Cycles using', be, ':', ', '.join(d.name for d in gpus)); break
+        else: print('[GPU] no Cycles GPU found, using CPU')
+    except Exception as ex: print('[GPU] detection failed, using CPU:', ex)
 else:
-    S.render.engine = 'BLENDER_EEVEE'
+    # Blender 4.2-4.5 call it BLENDER_EEVEE_NEXT, 3.x and 5.x call it BLENDER_EEVEE. EEVEE always draws on the GPU (OpenGL/Vulkan).
+    for _e in ('BLENDER_EEVEE_NEXT', 'BLENDER_EEVEE'):
+        try: S.render.engine = _e; break
+        except TypeError: pass
+    print('[GPU] Blender', bpy.app.version_string, '- engine', S.render.engine)
     ee = S.eevee
     for k, v in [('taa_render_samples', SAMPLES), ('use_shadows', True), ('use_raytracing', True), ('shadow_ray_count', 2), ('shadow_step_count', 6), ('use_gtao', True)]:
         try: setattr(ee, k, v)
