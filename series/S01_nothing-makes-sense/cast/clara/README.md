@@ -50,6 +50,21 @@ Perempuan dewasa, lembut, tenang. Kandidat gratis: **Gadis**. Dipakai untuk reka
 - **Pengantin E5/E11 (`clara_pengantin_sheet.jpg` — BELUM):** Gaun pengantin putih anggun berpotongan bersih, rambut tertata rapi; ekspresi: `HAPPY SMILE`, `LOVING`, `TEARY`.
 - **Jasad di Meja Batu E6–E7 (`clara_jasad_sheet.jpg` — BELUM):** Terbaring berbalut kain putih sampai dada, kulit pucat dingin, mata terpejam tenang, rambut tetap tersisir rapi.
 
+## DESAIN LEGO (draf 2, 2026-12-06, mengikuti acuan minifigure asli)
+Gaya LEGO. Rambut cokelat panjang bergelombang dengan poni, bulu mata, bibir merah. Versi: kasual (foto/kilas balik, rok marun) dan pernikahan (gaun putih, cadar, buket). Jasad di meja batu belum dibuat (urusan set gua).
+
+| Versi | Judul | Design sheet | Model Blender |
+|---|---|---|---|
+| kasual | CLARA — KASUAL (FOTO / KILAS BALIK) | `clara_kasual_sheet.jpg` | `lego/clara_kasual.blend` |
+| pernikahan | CLARA — GAUN PERNIKAHAN | `clara_pernikahan_sheet.jpg` | `lego/clara_pernikahan.blend` |
+
+- Bentuk minifigure: kepala silinder + stud, leher pendek, torso trapesium dengan cetakan (kancing, kantong, ritsleting, dasi), lengan silinder dengan bahu bulat, tangan capit C yang bisa memegang benda, rambut potongan bervolume, wajah cetak (mata bulat dengan kilau, alis, mulut D bergigi dan berlidah).
+- Render per sudut (latar transparan): `lego/renders/` (depan, samping, belakang, wajah: netral, marah, menangis, senyum, panik, kedip).
+- Model .blend = model 3D asli (bukan gambar): bisa diputar, diposisikan, dianimasikan. Rig sederhana 9 tulang: hips, torso, head, arm.L/R, hand.L/R, leg.L/R. Kaki menekuk di pinggul, lengan di bahu, tangan di pergelangan.
+- Ganti ekspresi: pilih objek `<Nama>_rig` > Properties > Object > Custom Properties > `expression` (0 netral, 1 marah, 2 menangis, 3 senyum, 4 panik, 5 kedip).
+- Batasan: tidak ada siku/lutut (seperti LEGO asli), pose awal statis, belum diuji dalam adegan atau animasi panjang.
+- Alat pembuat: `../_tools_lego/lego_char.py`.
+
 ## TODO
 - [x] Design sheet kasual/flashback (`clara_kasual_sheet.jpg`)
 - [x] Design sheet pakaian tenis (`clara_tenis_sheet.jpg`)
@@ -59,3 +74,6 @@ Perempuan dewasa, lembut, tenang. Kandidat gratis: **Gadis**. Dipakai untuk reka
 - [ ] Pilih suara untuk rekaman (lihat `../README.md`)
 - Alasan Clara berkhianat = **easter egg, sengaja tidak dijelaskan** (untuk seri berikutnya).
 - Anak kecil di foto = **easter egg, sengaja tidak dijelaskan** (untuk seri berikutnya).
+
+
+**Revisi leher (2026-12-06):** leher pendek berbentuk silinder terlihat di antara dagu dan torso, kerah V terbuka. Semua render/.blend/sheet sudah diperbarui.

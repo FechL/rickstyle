@@ -3,6 +3,8 @@
 !.env.example
 node_modules/
 frames/
+frames_proxy/
+frames_*/
 stills/
 out/
 *.wav

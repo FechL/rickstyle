@@ -65,11 +65,31 @@ Wajah/ciri dasar sama di kedua versi (orang yang sama), yang beda pakaian, sikap
 | E13 | Menuduh ketiganya, mendengar rekaman suara Clara |
 | E14 | Flashback pengkhianatan, membunuh Clara, ingatan penuh, menangis, pistol ke kepala |
 
+## DESAIN LEGO (draf 2, 2026-12-06, mengikuti acuan minifigure asli)
+Gaya LEGO. Kulit sawo, rambut hitam, alis tebal. Versi: bos (jas arang, rambut disisir ke belakang), hoodie (amnesia), gown (baju pasien E1-E2), tertawan (E11-E13, tali, luka), pernikahan (jas gading, kilas balik hangat).
+
+| Versi | Judul | Design sheet | Model Blender |
+|---|---|---|---|
+| bos | DAMIAN — BOS MAFIA (JAS ARANG) | `damian_bos_sheet.jpg` | `lego/damian_bos.blend` |
+| hoodie | DAMIAN — AMNESIA (HOODIE CURIAN) | `damian_hoodie_sheet.jpg` | `lego/damian_hoodie.blend` |
+| gown | DAMIAN — AMNESIA (BAJU PASIEN) | `damian_gown_sheet.jpg` | `lego/damian_gown.blend` |
+| tertawan | DAMIAN — TERTAWAN (E11-E13) | `damian_tertawan_sheet.jpg` | `lego/damian_tertawan.blend` |
+| pernikahan | DAMIAN — PERNIKAHAN (KILAS BALIK) | `damian_pernikahan_sheet.jpg` | `lego/damian_pernikahan.blend` |
+
+- Bentuk minifigure: kepala silinder + stud, leher pendek, torso trapesium dengan cetakan (kancing, kantong, ritsleting, dasi), lengan silinder dengan bahu bulat, tangan capit C yang bisa memegang benda, rambut potongan bervolume, wajah cetak (mata bulat dengan kilau, alis, mulut D bergigi dan berlidah).
+- Render per sudut (latar transparan): `lego/renders/` (depan, samping, belakang, wajah: netral, marah, menangis, senyum, panik, kedip).
+- Model .blend = model 3D asli (bukan gambar): bisa diputar, diposisikan, dianimasikan. Rig sederhana 9 tulang: hips, torso, head, arm.L/R, hand.L/R, leg.L/R. Kaki menekuk di pinggul, lengan di bahu, tangan di pergelangan.
+- Ganti ekspresi: pilih objek `<Nama>_rig` > Properties > Object > Custom Properties > `expression` (0 netral, 1 marah, 2 menangis, 3 senyum, 4 panik, 5 kedip).
+- Batasan: tidak ada siku/lutut (seperti LEGO asli), pose awal statis, belum diuji dalam adegan atau animasi panjang.
+- Alat pembuat: `../_tools_lego/lego_char.py`.
+
 ## TODO
-- [x] Putuskan ciri wajah, rambut, tinggi badan (~1:7.8), bekas luka
-- [x] Design sheet versi amnesia (gaun RS `damian_rs_sheet.jpg`, hoodie curian `damian_design_sheet.jpg`)
-- [x] Design sheet versi bos (`damian_bos_sheet.jpg`) & jas penuh luka (`damian_wounded_suit_sheet.jpg`)
-- [ ] Design sheet versi pernikahan (jas pengantin, opsional jika beda dari `damian_bos_sheet.jpg`)
-- [ ] Model 3D di Blender mengikuti 4 design sheet (rigged, pose natural, cel-shading + outline tegas, borgol di pergelangan kanan)
+- [x] Putuskan gaya (LEGO) dan ciri dasar
+- [x] Design sheet 3 versi + model Blender + rig sederhana (draf 1)
+- [ ] Revisi dari owner (rambut, wajah, warna, proporsi)
+- [ ] Versi tertawan (E11-E13) dan versi pernikahan
 - [ ] Pilih suara (lihat `../README.md`)
-- [ ] Tambahkan ke `../cast.js` / daftar aset 3D setelah model 3D disetujui
+- [ ] Tambahkan ke `../cast.js` setelah desain disetujui
+
+
+**Revisi leher (2026-12-06):** leher pendek berbentuk silinder terlihat di antara dagu dan torso, kerah V terbuka. Semua render/.blend/sheet sudah diperbarui.
