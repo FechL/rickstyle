@@ -1,4 +1,4 @@
-# Ricks Clips Style Kit
+# AI Animate Workflow
 
 Made by **@caesarscales** (X). Free and open source.
 

@@ -1,4 +1,4 @@
-# THE RICKS CLIPS STYLE RULEBOOK
+# AI ANIMATE WORKFLOW RULEBOOK
 
 **Follow 100% of the time, on every video, unless you explicitly decide otherwise for that video.**
 Distilled from two frame-by-frame passes over 19 Ricks Clips videos (~33,000 frames, all measured), his channel's view data,

@@ -1,4 +1,4 @@
-"""Series menu for ricksclips-style. Started by MENU.bat (repo root) or: python series/_menu/menu.py
+"""Series menu for ai-animate-workflow. Started by MENU.bat (repo root) or: python series/_menu/menu.py
 
 Mechanical steps only (folders, voice, timing, captions, character bundle, info).
 Creative work (script, story.js, sets, cast design) is done with Claude in chat.

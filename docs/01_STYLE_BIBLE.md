@@ -1,4 +1,4 @@
-# Ricks Clips Style Bible
+# AI Animate Workflow Style Bible
 
 The target is the Ricks Clips (@RicksClips3000) look, replicated as closely as possible.
 **Always compare against the reference (reference/ricks-study/) before delivering. Never fall back to the kit's default look.**
